@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:mac_llm}",
+            "name": "Debug macllm",
+            "target": "macllm",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug macllm"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:mac_llm}",
+            "name": "Release macllm",
+            "target": "macllm",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release macllm"
+        }
+    ]
+}
