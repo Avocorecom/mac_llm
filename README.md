@@ -11,14 +11,14 @@ Uses Apple's FoundationModels framework — the ~3B parameter model already on y
 ### Homebrew (tap)
 
 ```bash
-brew tap huseyinavocore/macllm https://github.com/huseyinavocore/mac_llm
+brew tap Avocorecom/macllm https://github.com/Avocorecom/mac_llm
 brew install macllm
 ```
 
 ### Build from source
 
 ```bash
-git clone https://github.com/huseyinavocore/mac_llm.git
+git clone https://github.com/Avocorecom/mac_llm.git
 cd mac_llm
 make install
 ```
