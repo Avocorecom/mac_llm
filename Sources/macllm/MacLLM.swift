@@ -15,6 +15,9 @@ struct MacLLM: AsyncParsableCommand {
     @Flag(name: .long, help: "Start an interactive chat session.")
     var chat = false
 
+    @Flag(name: .shortAndLong, help: "Search the web and use results as context.")
+    var web = false
+
     @Option(name: .shortAndLong, help: "Output format: text or json.")
     var output: OutputFormat = .text
 
@@ -60,18 +63,37 @@ struct MacLLM: AsyncParsableCommand {
     }
 
     private func executePrompt(_ prompt: String) async throws {
-        let service = ModelService(systemPrompt: system)
+        let finalPrompt: String
+        var systemInstruction = system
+
+        if web {
+            fputs("Searching the web...\n", stderr)
+            let results = try await WebSearch.search(query: prompt)
+            if results.isEmpty {
+                fputs("No results found.\n", stderr)
+            } else {
+                fputs("Found \(results.count) results. Thinking...\n\n", stderr)
+            }
+            let context = WebSearch.buildContext(results: results)
+            let webSystem = "Answer the user's question using the web search results below as context. Cite sources when possible.\n\n\(context)"
+            systemInstruction = [system, webSystem].compactMap { $0 }.joined(separator: "\n")
+            finalPrompt = prompt
+        } else {
+            finalPrompt = prompt
+        }
+
+        let service = ModelService(systemPrompt: systemInstruction)
 
         switch output {
         case .text:
-            let _ = try await service.streamResponse(to: prompt) { delta in
+            let _ = try await service.streamResponse(to: finalPrompt) { delta in
                 print(delta, terminator: "")
                 fflush(stdout)
             }
             print()
 
         case .json:
-            let content = try await service.respond(to: prompt)
+            let content = try await service.respond(to: finalPrompt)
             let result = JSONResult(content: content, model: "apple-on-device")
             let data = try JSONEncoder.pretty.encode(result)
             print(String(data: data, encoding: .utf8) ?? "")

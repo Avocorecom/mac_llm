@@ -63,6 +63,14 @@ r = client.chat.completions.create(
 print(r.choices[0].message.content)
 ```
 
+### Web search — answer questions using the internet
+
+```bash
+macllm -w "latest macOS version"
+macllm -w "who won the Champions League 2026"
+macllm -w -o json "current Bitcoin price"
+```
+
 ### Chat — interactive session
 
 ```bash
@@ -76,6 +84,7 @@ macllm --chat -s "You are a coding assistant"
 |------|-------------|---------|
 | `--serve` | Start OpenAI-compatible HTTP server | — |
 | `--chat` | Start interactive chat | — |
+| `-w, --web` | Search the web and use results as context | — |
 | `-o, --output` | Output format: `text` or `json` | `text` |
 | `-s, --system` | System prompt | — |
 | `--port` | Server port | `11435` |
@@ -83,7 +92,9 @@ macllm --chat -s "You are a coding assistant"
 
 ## Privacy
 
-Everything runs on-device. No network calls. No telemetry. No data leaves your Mac.
+Everything runs on-device by default. No telemetry. No data leaves your Mac.
+
+When using `-w` (web search), a DuckDuckGo search is made to fetch results — the LLM itself still runs locally.
 
 ## License
 
